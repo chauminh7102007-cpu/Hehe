@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Chúc mừng 20/10</title>
+<style>
+  :root{
+    --pink-light:#ffd4e5;
+    --pink:#ff9ccf;
+    --pink-dark:#ff6ea9;
+    --accent:#ff4da6;
+    --text:#4b2438;
+  }
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:var(--text);
+    overflow:hidden;
+  }
+
+  /* Background anime style */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:url('https://cdn.pixabay.com/photo/2021/03/13/14/57/flowers-6091627_1280.jpg') center/cover no-repeat;
+    filter:brightness(1.05) saturate(1.15);
+    transform:scale(1.05);
+    animation:bgMove 25s ease-in-out infinite alternate;
+    z-index:-2;
+  }
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,240,250,0.85) 100%);
+    z-index:-1;
+  }
+  @keyframes bgMove{
+    0%{ transform:scale(1.05) translateY(0); }
+    100%{ transform:scale(1.08) translateY(-20px); }
+  }
+
+  .wrap{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    box-sizing:border-box;
+    animation:fadeIn 2s ease;
+  }
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+  .envelope-stage{
+    width:420px;
+    max-width:94vw;
+    height:600px;
+    position:relative;
+    perspective:1200px;
+  }
+  .envelope { width:100%; height:100%; position:relative; transform-style:preserve-3d; }
+
+  .env-back{
+    position:absolute;
+    inset:0;
+    background: linear-gradient(180deg,var(--pink),var(--pink-dark));
+    border-radius:16px;
+    box-shadow:0 8px 30px rgba(203,57,133,0.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .env-back .title{
+    color:white;
+    font-weight:700;
+    font-size:20px;
+    text-align:center;
+    padding:0 10px;
+  }
+
+  .flap{
+    position:absolute;
+    left:8%;
+    right:8%;
+    top:6%;
+    height:54%;
+    background: linear-gradient(180deg,#ffe0f1 0%, #ffb6d5 100%);
+    border-radius:12px;
+    transform-origin:50% 0%;
+    transform:rotateX(0deg);
+    transition: transform 0.9s cubic-bezier(.2,.9,.3,1);
+    box-shadow: 0 12px 40px rgba(200,50,120,0.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+  }
+  .flap .seal{
+    width:86px;height:86px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff2f9, #ff6aa6);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;color:white;font-size:26px;
+    box-shadow:0 6px 18px rgba(255,77,166,0.2);
+  }
+  .flap.open { transform: rotateX(-170deg); }
+
+  .letter{
+    position:absolute;
+    left:6%;right:6%;top:18%;bottom:7%;
+    background:rgba(255,255,255,0.9);
+    backdrop-filter:blur(6px);
+    border-radius:12px;
+    box-shadow:0 20px 40px rgba(90,30,60,0.1);
+    padding:22px;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity 1s ease, transform 1s ease;
+  }
+  .letter.show{opacity:1;transform:translateY(0);}
+  .letter-body{
+    flex:1;overflow:auto;padding:10px 14px;
+    height:100%;scroll-behavior:smooth;
+  }
+
+  .section{
+    margin:18px auto;
+    background:rgba(255,255,255,0.85);
+    border-radius:14px;
+    padding:20px;
+    box-shadow:0 8px 24px rgba(230,70,150,0.1);
+    transform:translateY(50px);
+    opacity:0;
+    transition:transform 1s cubic-bezier(.2,.9,.3,1), opacity 1s ease;
+  }
+  .section.show{transform:translateY(0);opacity:1;}
+  .section .heading{color:var(--accent);font-weight:700;margin-bottom:6px;font-size:18px;}
+  .section p{margin:4px 0;color:#4b2940;line-height:1.6;}
+
+  .controls{text-align:center;padding:12px;}
+  button{
+    background:var(--accent);
+    color:white;
+    border:0;
+    border-radius:10px;
+    padding:10px 18px;
+    font-weight:700;
+    cursor:pointer;
+    margin:4px;
+    box-shadow:0 8px 20px rgba(255,77,166,0.2);
+    transition:transform .2s ease;
+  }
+  button:hover{transform:scale(1.05);}
+  button.secondary{background:transparent;color:var(--accent);border:2px solid rgba(255,77,166,0.2);}
+  .thankyou{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(8px);
+    border-radius:12px;
+    opacity:0;
+    transition:opacity 1s ease;
+  }
+  .thankyou.show{opacity:1;}
+  .thankyou h2{color:var(--accent);}
+  .hint{text-align:center;font-size:13px;color:#6b3c5d;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="envelope-stage">
+    <div class="envelope" id="envelope">
+      <div class="env-back"><div class="title">Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10</div></div>
+      <div class="flap" id="flap"><div class="seal">❤</div></div>
+
+      <div class="letter" id="letter">
+        <div class="letter-body" id="body">
+          <div class="section" id="s1">
+            <div class="heading">🌸 Lời chúc mừng</div>
+            <p>Gửi đến bạn lời chúc 20-10 tràn ngập niềm vui và yêu thương. Hôm nay, bạn xứng đáng nhận được tất cả những điều đẹp nhất.</p>
+            <p>Mỗi nụ cười của bạn chính là món quà khiến thế giới này dịu dàng hơn.</p>
+          </div>
+
+          <div class="section" id="s2">
+            <div class="heading">🌷 Vẻ đẹp trường tồn</div>
+            <p>Không chỉ là nét đẹp bên ngoài, mà là tâm hồn trong trẻo và trái tim mạnh mẽ. Hãy luôn tự tin, tỏa sáng theo cách riêng của bạn.</p>
+          </div>
+
+          <div class="section" id="s3">
+            <div class="heading">🌼 Sức khỏe & Hạnh phúc</div>
+            <p>Chúc bạn luôn khỏe mạnh, sống trọn vẹn từng ngày với bình yên và tiếng cười.</p>
+            <p>Hạnh phúc không phải ở xa, mà là ở chính những điều nhỏ bé quanh mình.</p>
+          </div>
+
+          <div class="section" id="s4">
+            <div class="heading">✨ Thành công rực rỡ</div>
+            <p>Chúc bạn luôn vững vàng, theo đuổi ước mơ và đạt được những thành quả rực rỡ nhất.</p>
+            <p>Mỗi bước đi đều đáng tự hào, bởi đó là dấu ấn của sự nỗ lực và bản lĩnh.</p>
+          </div>
+          <p class="hint">Kéo lên để xem tiếp 💗</p>
+          <div style="height:60px"></div>
+        </div>
+        <div class="controls">
+          <button class="secondary" id="backBtn">Thu gọn</button>
+          <button id="thankBtn">Cảm ơn</button>
+        </div>
+
+        <div class="thankyou" id="thankyou">
+          <h2>Cảm ơn bạn đã đọc!</h2>
+          <p>Chúc bạn một ngày 20/10 ngọt ngào như hoa nở dưới nắng sớm.</p>
+          <button id="reopen">Mở lại thư</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Nhạc nền và âm thanh mở thư -->
+<audio id="bgmusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/02/audio_09a9dbe9b1.mp3?filename=romantic-piano-141499.mp3" type="audio/mpeg">
+</audio>
+<audio id="openSound">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8539d7ebbb.mp3?filename=page-flip-110622.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const flap=document.getElementById('flap');
+const letter=document.getElementById('letter');
+const sections=document.querySelectorAll('.section');
+const body=document.getElementById('body');
+const thank=document.getElementById('thankyou');
+const reopen=document.getElementById('reopen');
+const backBtn=document.getElementById('backBtn');
+const thankBtn=document.getElementById('thankBtn');
+const bgm=document.getElementById('bgmusic');
+const openSound=document.getElementById('openSound');
+
+// mở thư
+flap.addEventListener('click',()=>{
+  flap.classList.add('open');
+  openSound.currentTime=0;
+  openSound.play();
+  setTimeout(()=>{
+    letter.classList.add('show');
+    bgm.volume=0.35;
+    bgm.play().catch(()=>{});
+  },700);
+});
+
+// quan sát scroll để hiện dần
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('show');}
+  });
+},{root:body,threshold:0.2});
+sections.forEach(s=>io.observe(s));
+
+// cảm ơn
+thankBtn.onclick=()=>{thank.classList.add('show');};
+// mở lại
+reopen.onclick=()=>{thank.classList.remove('show');};
+// thu gọn
+backBtn.onclick=()=>{
+  letter.classList.remove('show');
+  flap.classList.remove('open');
+  bgm.pause();
+  thank.classList.remove('show');
+  sections.forEach(s=>s.classList.remove('show'));
+  body.scrollTop=0;
+};
+
+// tự khởi động nhạc nền sau tương tác
+document.body.addEventListener('click',()=>{
+  if(bgm.paused){
+    bgm.volume=0.35;
+    bgm.play().catch(()=>{});
+  }
+},{once:true});
+</script>
+</body>
+</html>
